@@ -1,0 +1,4 @@
+# Only needed for controller support in Kingdom Rush Vengeance.
+ziglang==0.13.0
+keystone-engine==0.9.2
+pefile==2024.8.26

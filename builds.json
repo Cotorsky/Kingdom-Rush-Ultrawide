@@ -1,0 +1,47 @@
+{
+  "classic": {
+    "name": "Kingdom Rush",
+    "steam_app": "246420",
+    "steam_build": "24662480",
+    "original": "ebb4a3a9fd4fa6a30fb98e2b39fb32f0eff8630d47a3951b658339c26ce91e7b",
+    "ultrawide": "942876d651f1fd2a1d6e714baca5e2b31a5f68a07b10a9a899e33fb376079863",
+    "both": "4bfaafbf70e5526e8db7a6ef54b1039f7d3fdb7bda0f8abedb5e458837ef1e91",
+    "controller": "757757c8e1e7c4a5186f028c7f2447ff663445bd60029a43b33d3b8c4a2b8505"
+  },
+  "frontiers": {
+    "name": "Kingdom Rush Frontiers",
+    "steam_app": "458710",
+    "steam_build": "24662442",
+    "original": "5670a08282f54481099d6d0a80f02669b85a26cbdb73525091e4bb625a9035da",
+    "ultrawide": "8590aaed13ac4302f7860206c5a40fac574af031b9cd6680595ed7df5f58ddc5",
+    "both": "7a5c5fb20b04478c06960e40d45b08205c39d4d3ee9e974f1a6388d8033caae2",
+    "controller": "3a2c95dc931408ba5012677c1e8e117c20620e900bbc336c871056958b1fc44e"
+  },
+  "origins": {
+    "name": "Kingdom Rush Origins",
+    "steam_app": "816340",
+    "steam_build": "24662341",
+    "original": "96753eab42af761e337d1f72c9d9b901cddb022e4e83650ce5e4ee6a54ac89ec",
+    "ultrawide": "12dcbbc97519222f4c2b76ae2cc21c729b337afa5b9be9fa4b8cf88508ddc63b",
+    "both": "7d718782584c6f1f3358f43318c62a85893b11aecb617d63c245b6de59d23d0a",
+    "controller": "8910ac9b4c5458dae950fe62b5497708f79ca54ac66355faf200624f86275089"
+  },
+  "alliance": {
+    "name": "Kingdom Rush Alliance",
+    "steam_app": "2849080",
+    "steam_build": "22337238",
+    "original": "85bea058c7db57e4628b39ddb1c4bb468049ba2b6f0a620e25e6cbd5a444ed6a",
+    "ultrawide": "ca3d4a0cba1cb5317a24824b49a35b0a1b50b5c10d31c77e273eb7433164cb16",
+    "both": "f0312accf2ae21aea2de52cda6114b21ee44723b8bdc755e0e2d404ae2931b59",
+    "controller": "ecf21874e973be25894ce34f5b14f581bb334166dc9939ff8bc31dfdc5072d53"
+  },
+  "vengeance": {
+    "name": "Kingdom Rush Vengeance",
+    "steam_app": "1367550",
+    "steam_build": "22944017",
+    "original": "2dfffbc2d3aa520c8cc02808096b89271e9adbfbc9ce74cb7c78b6fe53f15fdf",
+    "ultrawide": "e453b48ebe59a1ab8416eaa57989154ac6fd7708933773222d6c12c6f938346b",
+    "both": "1b0b54c63753018209cb6240eb88a288c3d641da3edd7705b747e81fb178d7e4",
+    "controller": "c654ebf7e4791b3897c8983564fff4347c5a29d5e423f3e7663c36fb1371fb3f"
+  }
+}

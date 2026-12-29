@@ -99,6 +99,16 @@ class InstallTests(unittest.TestCase):
         self.enterContext(replace.object(patch, "build_copy",
                                        lambda f, key, mode: f.write_bytes(mode.encode())))
 
+    def test_install_different_profiles_together(self):
+        events = []
+        profiles = {"classic": (self.files["classic"], "ultrawide"),
+                    "origins": (self.files["origins"], "controller")}
+        patch.install_profiles(profiles, progress=lambda *args: events.append(args))
+        self.assertEqual([event[0] for event in events], ["prepare"] * 2 + ["apply"] * 2)
+        for path, mode in profiles.values():
+            self.assertEqual(path.read_text(), mode)
+            self.assertEqual(patch.backup_for(path).read_text(), "original")
+
     def test_round_trip(self):
         self.assertEqual(patch.locate(None, self.folder), self.files)
         for mode in ("controller", "both", "both", "ultrawide", "original"):

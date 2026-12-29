@@ -22,3 +22,7 @@ __pycache__/
 slot_*
 Originals/
 steamapps/
+dist/
+build/
+*.spec
+!docs/installer-*.jpg

@@ -46,8 +46,10 @@ def steam_roots():
         roots.append(Path(os.environ["ProgramFiles(x86)"]) / "Steam")
     for directory in list(roots):
         vdf = directory / "steamapps" / "libraryfolders.vdf"
-        if vdf.is_file():
+        try:
             roots.extend(library_paths(vdf.read_text(encoding="utf-8-sig")))
+        except (OSError, UnicodeError):
+            continue
     return list(dict.fromkeys((p / "steamapps" / "common").resolve() for p in roots))
 
 
@@ -135,13 +137,25 @@ def prepare(stack, key, exe, target, originals=None):
 
 
 def install(games, target, originals=None):
-    if target not in MODES:
+    install_profiles({key: (path, target) for key, path in games.items()}, originals)
+
+
+def install_profiles(profiles, originals=None, progress=None):
+    if any(mode not in MODES for _, mode in profiles.values()):
         raise ValueError("Unknown target")
     with ExitStack() as stack:
         # Validate and build every selected game before replacing any executable.
-        plans = [prepare(stack, key, exe, target, originals) for key, exe in games.items()]
-        for plan in filter(None, plans):
+        plans = []
+        for key, (exe, target) in profiles.items():
+            if progress:
+                progress("prepare", key)
+            plan = prepare(stack, key, exe, target, originals)
+            if plan:
+                plans.append((target, plan))
+        for target, plan in plans:
             key, exe, current, source, staged = plan
+            if progress:
+                progress("apply", key)
             build = BUILDS[key]
             backup = backup_for(exe)
             if not backup.exists() and target != "original":

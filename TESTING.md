@@ -10,6 +10,22 @@ python -m unittest discover -s tests -v
 
 The suite exercises a synthetic fused ZIP, independent feature selection, Steam library parsing, window settings, backup validation, refusal of unexpected input/output hashes, and repeated profile changes. The assembly equivalence test runs if keystone-engine is installed. All fixtures live in temporary directories.
 
+## Build the standalone installer
+
+Use a clean Windows x64 CPython 3.13 environment with Tcl/Tk. The release build used 3.13.15. From the repository root, run these commands in PowerShell.
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe build_installer.py
+Get-FileHash .\dist\Kingdom-Rush-Ultrawide-Setup.exe -Algorithm SHA256
+~~~
+
+The build uses only project sources and build tools. It generates the Vengeance controller edits from source in a temporary directory, embeds those edits and the Lua files, and excludes Zig, Keystone and pefile from the runtime. PyInstaller bundles Python and Tcl/Tk. It writes an EXE and checksum file under `dist`. No game files or backups are build inputs. Publish only these two artifacts.
+
+To test the EXE independently, copy it to an empty directory. Use `Kingdom-Rush-Ultrawide-Setup.exe --common "X:\Test Library\steamapps\common"` to limit the initial scan to a folder containing test copies. **Auto-detect** resets this override. Check both languages, switch profiles as described below, and verify the resulting hashes and backups against builds.json. Test automatic discovery separately without applying changes.
+
 ## Local integration checks
 
 The initial Windows build was checked on copies of all five matching Steam executables, using Python 3.13, the bundled zlib, and the pinned optional dependencies. Each copy followed this sequence.

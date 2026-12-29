@@ -4,6 +4,10 @@
 
 Choose ultrawide support, controller support, or both. Launch the game from Steam as usual. No background remapper is required.
 
+**[Download the standalone Windows x64 installer](https://github.com/Cotorsky/Kingdom-Rush-Ultrawide/releases/latest/download/Kingdom-Rush-Ultrawide-Setup.exe)** · [Release notes and SHA-256](https://github.com/Cotorsky/Kingdom-Rush-Ultrawide/releases/latest)
+
+The single EXE includes the runtime and the Vengeance controller module. No separate Python installation or compiler is required.
+
 | Game | CLI name | Reference Steam build |
 | --- | --- | --- |
 | Kingdom Rush | classic | 24662480 |
@@ -14,7 +18,19 @@ Choose ultrawide support, controller support, or both. Launch the game from Stea
 
 The installer checks the SHA-256 hashes in [builds.json](builds.json). Other releases and Legends of Kingdom Rush are unsupported.
 
-## Getting started
+## Graphical installer
+
+![Example feature selections for each game](docs/installer-en.jpg)
+
+1. Close the games. Run `Kingdom-Rush-Ultrawide-Setup.exe` and let it check your Steam libraries. Switch languages at the top right. If a game is missing or has multiple copies, use **Browse** to choose its Steam library or `steamapps/common` folder.
+2. The checkboxes start with the installed features. Set **Ultrawide** and **Controller** independently for each game or use the column headers. Review the changes, click **Apply changes** and confirm.
+3. Wait for verification and launch from Steam. Clear both boxes to restore one game or choose **Restore all**, then apply. **Settings** also provides the custom window size option.
+
+Keep the `.krultra.bak` backup next to each game EXE. Use a writable volume supporting hard links, such as NTFS. For a first install, allow free space of twice the size of each selected EXE. Unknown builds are disabled. Save files are untouched. Legacy backups named `Game Name.exe.bak` can be placed in an `Originals` folder beside the installer or selected in Settings. All original files are hash-checked.
+
+The EXE is unsigned. Download from this project's Releases and compare the SHA-256 checksum. The following source instructions are optional.
+
+## Run from source
 
 1. Close the games. Install 64-bit Python for Windows with Python on PATH. Tested with Python 3.13. The installer requires Python 3.11 or newer.
 2. [Download the repository ZIP](https://github.com/Cotorsky/Kingdom-Rush-Ultrawide/archive/refs/heads/main.zip) and extract it to a separate folder.

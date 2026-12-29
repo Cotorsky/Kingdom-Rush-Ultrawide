@@ -4,6 +4,8 @@ All code is built from the files in native/. The game is never executed by the
 builder. Only the version-checked staging copy may be passed to patch().
 """
 from pathlib import Path
+import json
+import sys
 import shutil
 import struct
 import subprocess
@@ -45,20 +47,27 @@ def build(folder):
     return module, asm
 
 
-def patch(path):
-    """Preserve either the stock display or the optional ultrawide layout."""
+FILE_SIZE = 0xC92600
+
+
+def compile_edits():
+    """Build only our own changes. No Steam files are used at build time."""
     with tempfile.TemporaryDirectory(prefix="kr-layout-") as temp:
         module, assembler = build(Path(temp))
-    raw = bytearray(path.read_bytes())
-    if len(raw) != 0xC92600 or raw[0x238:0x240] != b".text\0\0\0":
-        raise ValueError("Unexpected Vengeance build")
+    edits = []
+
+    def write(offset, data):
+        edits.append((offset, data.hex()))
+
+    def pack(fmt, offset, *values):
+        write(offset, struct.pack(fmt, *values))
 
     def encode(source, address):
         return bytes(assembler.asm(source, address)[0])
 
     def call(site, address):
         idx = site - 0xC00  # This build's .text file offset relative to RVA.
-        raw[idx:idx+5] = encode(f"call {address}", site)
+        write(idx, encode(f"call {address}", site))
 
     # Preserve the original GLFW input paths except for the specific call sites
     # for controller axes, buttons and the per-frame HUD.
@@ -78,7 +87,7 @@ def patch(path):
     call(0x49A77A, symbols[b"buttons"])
     call(0x49A7DB, symbols[b"axes"])
     call(0x4886E2, PAD_RVA + 0x580)
-    raw[0x487AE7:0x487AE9] = b"\x90\x90"
+    write(0x487AE7, b"\x90\x90")
     frame = encode(f"""
         sub rsp, 0x28
         lea rcx, [rip - {PAD_RVA + 0x580 + 11}]
@@ -94,12 +103,27 @@ def patch(path):
         raise ValueError("Unexpected HUD linker layout")
 
     # Build-specific section headers. Controller state is writable, never executable.
-    struct.pack_into("<I", raw, 0x290, 0x8DB00)
-    struct.pack_into("<H", raw, 0x136, 10)
-    struct.pack_into("<I", raw, 0x180, PAD_RVA + module.OPTIONAL_HEADER.SizeOfImage)
-    struct.pack_into("<8sIIIIIIHHI", raw, 888, b".krpad", 4096 + text.Misc_VirtualSize,
-                     PAD_RVA, 4096 + text.SizeOfRawData, len(raw), 0, 0, 0, 0, 0x60000020)
-    struct.pack_into("<8sIIIIIIHHI", raw, 928, b".krui", data.Misc_VirtualSize,
+    pack("<I", 0x290, 0x8DB00)
+    pack("<H", 0x136, 10)
+    pack("<I", 0x180, PAD_RVA + module.OPTIONAL_HEADER.SizeOfImage)
+    pack("<8sIIIIIIHHI", 888, b".krpad", 4096 + text.Misc_VirtualSize,
+                     PAD_RVA, 4096 + text.SizeOfRawData, FILE_SIZE, 0, 0, 0, 0, 0x60000020)
+    pack("<8sIIIIIIHHI", 928, b".krui", data.Misc_VirtualSize,
                      PAD_RVA + data.VirtualAddress, 0, 0, 0, 0, 0, 0, 0xC0000040)
-    raw += code.ljust(4096, b"\0") + text.get_data()
+    write(FILE_SIZE, code.ljust(4096, b"\0") + text.get_data())
+    return edits
+
+
+def patch(path):
+    """Preserve either the stock display or the optional ultrawide layout."""
+    raw = bytearray(path.read_bytes())
+    if len(raw) != FILE_SIZE or raw[0x238:0x240] != b".text\0\0\0":
+        raise ValueError("Unexpected Vengeance build")
+    if getattr(sys, "frozen", False):
+        edits = json.loads((SRC.parent / "controller.json").read_text("ascii"))
+    else:
+        edits = compile_edits()
+    for offset, encoded in edits:
+        data = bytes.fromhex(encoded)
+        raw[offset:offset + len(data)] = data
     path.write_bytes(raw)

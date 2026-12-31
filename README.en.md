@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · Unofficial Windows x64 mod for Steam
 
-Choose ultrawide support, controller support, or both. Launch the game from Steam as usual. No background remapper is required.
+This **resolution patch** adds widescreen, ultrawide and borderless fullscreen support to five Kingdom Rush games. The original trilogy and Alliance also support custom window resolutions. Install display and controller support separately or together. Launch from Steam as usual. No background remapper is required.
 
 **[Download the standalone Windows x64 installer](https://github.com/Cotorsky/Kingdom-Rush-Ultrawide/releases/latest/download/Kingdom-Rush-Ultrawide-Setup.exe)** · [Release notes and SHA-256](https://github.com/Cotorsky/Kingdom-Rush-Ultrawide/releases/latest)
 

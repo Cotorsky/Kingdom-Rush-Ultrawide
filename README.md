@@ -2,7 +2,7 @@
 
 [English](README.en.md) · Windows x64 · Steam · 非官方补丁
 
-给《王国保卫战》五款塔防正作增加**宽屏适配**和**手柄操作**。两项功能可以单独安装，也能一起使用。安装后从 Steam 原入口启动，无需常驻映射程序。
+《王国保卫战》五部曲的**分辨率适配补丁**，支持宽屏、超宽屏和无边框全屏。初代、前线、起源和联盟还可自定义窗口分辨率。**宽屏适配**和**手柄操作**可以单独安装，也能一起使用。安装后从 Steam 原入口启动，无需常驻映射程序。
 
 **[下载 Windows x64 独立安装器](https://github.com/Cotorsky/Kingdom-Rush-Ultrawide/releases/latest/download/Kingdom-Rush-Ultrawide-Setup.exe)** · [发布说明与 SHA-256](https://github.com/Cotorsky/Kingdom-Rush-Ultrawide/releases/latest)
 

@@ -1,4 +1,4 @@
-# Kingdom Rush Ultrawide
+# 《王国保卫战》超宽屏补丁｜Kingdom Rush Ultrawide
 
 [English](README.en.md) · Windows x64 · Steam · 非官方补丁
 
